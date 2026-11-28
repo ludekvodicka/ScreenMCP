@@ -1,8 +1,11 @@
 import type { ToolErrorCode } from './contract'
 
 export class ScreenMcpError extends Error {
-  constructor(public code: ToolErrorCode, message: string) {
+  code: ToolErrorCode
+
+  constructor(code: ToolErrorCode, message: string) {
     super(message)
+    this.code = code
     this.name = 'ScreenMcpError'
   }
 }

@@ -13,6 +13,10 @@ type TrayAutoUpdate = Pick<AutoUpdateMain, 'getStatus' | 'subscribe' | 'check' |
 const iconCache = new Map<ReturnType<typeof trayVisualState>, NativeImage>()
 
 export class ScreenMcpTray {
+  private appState: AppState
+  private port: number
+  private updates: TrayAutoUpdate
+  private control: ElectronControlService
   private tray: Tray
   private snapshot: AppStateSnapshot
   private updateStatus: DtoAutoUpdateStatus
@@ -22,7 +26,11 @@ export class ScreenMcpTray {
   private unsubscribeUpdates: () => void
   private unsubscribeControl: () => void
 
-  constructor(private appState: AppState, private port: number, private updates: TrayAutoUpdate, private control: ElectronControlService) {
+  constructor(appState: AppState, port: number, updates: TrayAutoUpdate, control: ElectronControlService) {
+    this.appState = appState
+    this.port = port
+    this.updates = updates
+    this.control = control
     this.snapshot = { stopped: appState.isStopped(), captureState: appState.getCaptureState() }
     this.updateStatus = updates.getStatus()
     this.controlState = control.getState()

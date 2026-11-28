@@ -23,7 +23,11 @@ export interface WindowDialogResolver {
 }
 
 export class WindowDialogFollower implements WindowDialogResolver {
-  constructor(private environment: WindowDialogEnvironment = defaultEnvironment()) {}
+  private environment: WindowDialogEnvironment
+
+  constructor(environment: WindowDialogEnvironment = defaultEnvironment()) {
+    this.environment = environment
+  }
 
   async resolve(root: SourceSelection): Promise<WindowDialogResolution> {
     if (root.kind === 'monitor' || root.kind === 'region') return { kind: 'root' }

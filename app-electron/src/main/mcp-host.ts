@@ -25,10 +25,15 @@ async function listen(server: Server, port: number): Promise<number> {
 }
 
 export class McpHost {
+  private token: string
+  private handleMcp: McpRequestHandler | undefined
   private server: Server | null = null
   private endpoint: EndpointInfo | null = null
 
-  constructor(private token: string, private handleMcp?: McpRequestHandler) {}
+  constructor(token: string, handleMcp?: McpRequestHandler) {
+    this.token = token
+    this.handleMcp = handleMcp
+  }
 
   getEndpoint(): EndpointInfo | null {
     return this.endpoint ? { ...this.endpoint } : null

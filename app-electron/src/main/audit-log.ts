@@ -9,8 +9,11 @@ export type NewAuditEntry = Omit<AuditEntry, 'id' | 'timestamp'> & Partial<Pick<
 
 export class AuditLog {
   private writeQueue: Promise<void> = Promise.resolve()
+  private thumbnailRetention: () => number
 
-  constructor(private thumbnailRetention: () => number = () => 100) {}
+  constructor(thumbnailRetention: () => number = () => 100) {
+    this.thumbnailRetention = thumbnailRetention
+  }
 
   append(entry: NewAuditEntry, thumbnail?: Buffer): Promise<AuditEntry> {
     const id = entry.id ?? randomUUID()

@@ -15,15 +15,24 @@ function pickerMode(action: ShortcutAction): PickerMode {
 }
 
 export class GlobalShortcuts {
+  private pick: (mode: PickerMode) => Promise<unknown>
+  private canPick: () => boolean
+  private onUnavailable: () => void
+  private registrar: ShortcutRegistrar
   private registered = new Map<ShortcutAction, string>()
   private state: ShortcutStatus = { pickRegion: 'off', pickWindow: 'off' }
 
   constructor(
-    private pick: (mode: PickerMode) => Promise<unknown>,
-    private canPick: () => boolean,
-    private onUnavailable: () => void,
-    private registrar: ShortcutRegistrar = globalShortcut,
-  ) {}
+    pick: (mode: PickerMode) => Promise<unknown>,
+    canPick: () => boolean,
+    onUnavailable: () => void,
+    registrar: ShortcutRegistrar = globalShortcut,
+  ) {
+    this.pick = pick
+    this.canPick = canPick
+    this.onUnavailable = onUnavailable
+    this.registrar = registrar
+  }
 
   apply(shortcuts: ShortcutSettings): ShortcutStatus {
     this.unregisterAll()

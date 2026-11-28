@@ -151,27 +151,6 @@
       "rules": {
         "no-unused-expressions": "off"
       }
-    },
-    {
-      "files": [
-        "app-electron/src/main/access-mode.ts",
-        "app-electron/src/main/audit-log.ts",
-        "app-electron/src/main/capture-controller.ts",
-        "app-electron/src/main/capture-service.ts",
-        "app-electron/src/main/control-service.ts",
-        "app-electron/src/main/coordinate-resolver.ts",
-        "app-electron/src/main/desktop-source-picker.ts",
-        "app-electron/src/main/global-shortcuts.ts",
-        "app-electron/src/main/mcp-clients.ts",
-        "app-electron/src/main/mcp-host.ts",
-        "app-electron/src/main/mcp-router.ts",
-        "app-electron/src/main/tray.ts",
-        "app-electron/src/main/window-dialog-follower.ts",
-        "core/mcp/src/errors.ts"
-      ],
-      "rules": {
-        "typescript/parameter-properties": "off"
-      }
     }
   ]
 }

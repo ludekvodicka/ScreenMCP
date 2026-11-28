@@ -33,9 +33,11 @@ interface PickerSession {
 }
 
 export class DesktopSourcePicker {
+  private capture: CaptureController
   private session: PickerSession | null = null
 
-  constructor(private capture: CaptureController) {
+  constructor(capture: CaptureController) {
+    this.capture = capture
     ipcMain.on('picker:pointer', this.onPointer)
     ipcMain.on('picker:select-window', this.onSelectWindow)
     ipcMain.on('picker:select-rectangle', this.onSelectRectangle)

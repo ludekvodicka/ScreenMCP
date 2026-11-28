@@ -29,10 +29,16 @@ export interface CoordinateEnvironment {
 }
 
 export class CoordinateResolver {
+  private maxLongSide: (selection: SourceSelection) => number | null
+  private environment: CoordinateEnvironment
+
   constructor(
-    private maxLongSide: (selection: SourceSelection) => number | null,
-    private environment: CoordinateEnvironment,
-  ) {}
+    maxLongSide: (selection: SourceSelection) => number | null,
+    environment: CoordinateEnvironment,
+  ) {
+    this.maxLongSide = maxLongSide
+    this.environment = environment
+  }
 
   payloadSize(selection: SourceSelection): { width: number; height: number } {
     return targetDimensions(selection.width, selection.height, this.maxLongSide(selection))

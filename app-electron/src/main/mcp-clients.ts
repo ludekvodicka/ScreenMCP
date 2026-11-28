@@ -13,6 +13,7 @@ export interface McpClientsOptions {
 }
 
 export class McpClients {
+  private appState: AppState
   private sessions = new Map<string, ClientPresence>()
   private flashTimer: NodeJS.Timeout | null = null
   private sweepTimer: NodeJS.Timeout
@@ -21,7 +22,8 @@ export class McpClients {
   private leaseMs: number
   private now: () => number
 
-  constructor(private appState: AppState, options: McpClientsOptions = {}) {
+  constructor(appState: AppState, options: McpClientsOptions = {}) {
+    this.appState = appState
     this.leaseMs = options.leaseMs ?? 60_000
     this.now = options.now ?? Date.now
     this.sweepTimer = setInterval(() => this.refresh(), options.sweepMs ?? 5_000)

@@ -18,6 +18,7 @@ export interface CaptureControllerOptions {
 }
 
 export class CaptureController {
+  private stream: CaptureStream
   private selection: SourceSelection | null = null
   private rootSelection: SourceSelection | null = null
   private trustedWindowSource: TrustedWindowCaptureSource | null = null
@@ -26,7 +27,8 @@ export class CaptureController {
   private followActiveDialogs: () => boolean
   private dialogResolver: WindowDialogResolver
 
-  constructor(private stream: CaptureStream, options: CaptureControllerOptions = {}) {
+  constructor(stream: CaptureStream, options: CaptureControllerOptions = {}) {
+    this.stream = stream
     this.followActiveDialogs = options.followActiveDialogs ?? (() => true)
     this.dialogResolver = options.dialogResolver ?? new WindowDialogFollower()
   }

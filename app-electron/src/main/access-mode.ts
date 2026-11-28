@@ -4,7 +4,13 @@ import type { AppState } from './app-state'
 import type { ElectronControlService } from './control-service'
 
 export class AccessModeController {
-  constructor(private appState: AppState, private control: ElectronControlService) {}
+  private appState: AppState
+  private control: ElectronControlService
+
+  constructor(appState: AppState, control: ElectronControlService) {
+    this.appState = appState
+    this.control = control
+  }
 
   getMode(): AccessMode {
     return accessMode({ stopped: this.appState.isStopped(), armed: this.control.getState().armed })

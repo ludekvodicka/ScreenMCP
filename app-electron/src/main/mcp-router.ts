@@ -23,9 +23,16 @@ export interface McpRouterOptions {
 }
 
 export class McpRouter {
+  private service: ScreenCaptureService
+  private control: ScreenControlService
+  private options: McpRouterOptions
   private sessions = new Map<string, Session>()
 
-  constructor(private service: ScreenCaptureService, private control: ScreenControlService, private options: McpRouterOptions = {}) {}
+  constructor(service: ScreenCaptureService, control: ScreenControlService, options: McpRouterOptions = {}) {
+    this.service = service
+    this.control = control
+    this.options = options
+  }
 
   handle = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     try {

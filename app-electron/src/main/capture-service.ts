@@ -39,16 +39,29 @@ export interface CaptureFramePipeline {
 const defaultFramePipeline: CaptureFramePipeline = { prepare: prepareFrame, encode: encodePreparedFrame }
 
 export class ElectronCaptureService implements ScreenCaptureService {
+  private capture: CaptureController
+  private settings: SettingsStore
+  private appState: AppState
+  private audit: AuditLog
+  private clients: McpClients
+  private frames: CaptureFramePipeline
   private operation: Promise<unknown> = Promise.resolve()
 
   constructor(
-    private capture: CaptureController,
-    private settings: SettingsStore,
-    private appState: AppState,
-    private audit: AuditLog,
-    private clients: McpClients,
-    private frames: CaptureFramePipeline = defaultFramePipeline,
-  ) {}
+    capture: CaptureController,
+    settings: SettingsStore,
+    appState: AppState,
+    audit: AuditLog,
+    clients: McpClients,
+    frames: CaptureFramePipeline = defaultFramePipeline,
+  ) {
+    this.capture = capture
+    this.settings = settings
+    this.appState = appState
+    this.audit = audit
+    this.clients = clients
+    this.frames = frames
+  }
 
   look(client: string, changedSince?: string): Promise<LookOutcome> {
     return this.enqueue(() => this.captureForClient(client, 'look', changedSince, false))

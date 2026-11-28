@@ -22,6 +22,14 @@ export interface ControlServiceOptions {
 }
 
 export class ElectronControlService implements ScreenControlService {
+  private capture: CaptureController
+  private captureService: ElectronCaptureService
+  private appState: AppState
+  private audit: AuditLog
+  private uia: UiaClient
+  private input: WinInput
+  private ocr: OcrReader
+  private coordinates: CoordinateResolver
   private armed: string | null = null
   private platform: NodeJS.Platform
   private interactiveRequests: InteractiveRequestGate | null
@@ -30,16 +38,24 @@ export class ElectronControlService implements ScreenControlService {
   private listeners = new Set<(state: ControlState) => void>()
 
   constructor(
-    private capture: CaptureController,
-    private captureService: ElectronCaptureService,
-    private appState: AppState,
-    private audit: AuditLog,
-    private uia: UiaClient,
-    private input: WinInput,
-    private ocr: OcrReader,
-    private coordinates: CoordinateResolver,
+    capture: CaptureController,
+    captureService: ElectronCaptureService,
+    appState: AppState,
+    audit: AuditLog,
+    uia: UiaClient,
+    input: WinInput,
+    ocr: OcrReader,
+    coordinates: CoordinateResolver,
     options: ControlServiceOptions = {},
   ) {
+    this.capture = capture
+    this.captureService = captureService
+    this.appState = appState
+    this.audit = audit
+    this.uia = uia
+    this.input = input
+    this.ocr = ocr
+    this.coordinates = coordinates
     this.platform = options.platform ?? process.platform
     this.interactiveRequests = options.interactiveRequests ?? null
     this.unsubscribeCapture = capture.subscribe(() => this.disarm('source'))
