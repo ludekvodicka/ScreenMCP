@@ -1,5 +1,5 @@
-import { Resvg } from '@resvg/resvg-js'
-import { nativeImage, type NativeImage } from 'electron'
+import { Resvg } from "@resvg/resvg-js"
+import { nativeImage, type NativeImage } from "electron"
 
 // Same artwork as buildResources/icon.svg (the installer icon); rendered in-process like the
 // tray icon so dev and packaged windows both get it without bundling asset paths.
@@ -18,9 +18,10 @@ const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 
 
 let cached: NativeImage | null = null
 
-export function appIcon(): NativeImage {
+export function appIcon(): NativeImage
+{
   if (cached) return cached
-  const png = new Resvg(APP_ICON_SVG, { fitTo: { mode: 'width', value: 256 } }).render().asPng()
+  const png = new Resvg(APP_ICON_SVG, { fitTo: { mode: "width", value: 256 } }).render().asPng()
   cached = nativeImage.createFromBuffer(png)
   return cached
 }

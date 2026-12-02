@@ -1,4 +1,4 @@
-export type SourceKind = 'monitor' | 'window' | 'region'
+export type SourceKind = "monitor" | "window" | "region"
 
 export interface Rect {
   x: number
@@ -11,7 +11,7 @@ export interface MaskRect extends Rect {
   id: string
 }
 
-export type HighlightShape = 'rect'
+export type HighlightShape = "rect"
 
 export interface HighlightRect extends Rect {
   id: string
@@ -20,7 +20,7 @@ export interface HighlightRect extends Rect {
 }
 
 export interface FramePolicy {
-  format: 'jpeg' | 'png'
+  format: "jpeg" | "png"
   jpegQuality: number
   maxLongSide: number | null
 }
@@ -35,7 +35,7 @@ export interface RawFrame {
 
 export interface EncodedFrame {
   data: Buffer
-  format: 'jpeg' | 'png'
+  format: "jpeg" | "png"
   width: number
   height: number
   hash: string
@@ -44,6 +44,6 @@ export interface EncodedFrame {
   nearlyBlack: boolean
 }
 
-export interface PreparedFrame extends Omit<EncodedFrame, 'data' | 'format'> {
+export interface PreparedFrame extends Omit<EncodedFrame, "data" | "format"> {
   rgba: Uint8Array
 }

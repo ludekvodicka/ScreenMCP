@@ -1,12 +1,12 @@
-import type { AutoUpdateApi } from '../../../shared/electron/autoUpdate/common/autoUpdateApi'
+import type { AutoUpdateApi } from "../../../shared/electron/autoUpdate/common/autoUpdateApi"
 
 export type CaptureState =
-  | { kind: 'disconnected' }
-  | { kind: 'connected'; clients: string[] }
-  | { kind: 'capturing'; clients: string[] }
+  | { kind: "disconnected" }
+  | { kind: "connected"; clients: string[] }
+  | { kind: "capturing"; clients: string[] }
 
-export type SourceKind = 'monitor' | 'window' | 'region'
-export type PickerMode = 'rectangle' | 'window'
+export type SourceKind = "monitor" | "window" | "region"
+export type PickerMode = "rectangle" | "window"
 
 export interface Rect {
   x: number
@@ -19,7 +19,7 @@ export interface MaskRect extends Rect {
   id: string
 }
 
-export type HighlightShape = 'rect'
+export type HighlightShape = "rect"
 export const HIGHLIGHT_MAX_PER_SOURCE = 12
 
 export interface HighlightRect extends Rect {
@@ -30,7 +30,7 @@ export interface HighlightRect extends Rect {
 
 export interface CaptureSource {
   id: string
-  kind: 'monitor' | 'window'
+  kind: "monitor" | "window"
   label: string
   thumbnailDataUrl: string
   appIconDataUrl: string | null
@@ -56,7 +56,7 @@ export interface SourceSelection {
 
 export interface PreviewFrame {
   dataUrl: string
-  format: 'jpeg' | 'png'
+  format: "jpeg" | "png"
   width: number
   height: number
   sourceWidth: number
@@ -66,9 +66,9 @@ export interface PreviewFrame {
 }
 
 export type PickerOverlayState =
-  | { kind: 'config'; mode: PickerMode; displayId: string; displayBounds: Rect }
-  | { kind: 'target'; target: { id: string; label: string; bounds: Rect } | null }
-  | { kind: 'error'; message: string }
+  | { kind: "config"; mode: PickerMode; displayId: string; displayBounds: Rect }
+  | { kind: "target"; target: { id: string; label: string; bounds: Rect } | null }
+  | { kind: "error"; message: string }
 
 export interface PickerOverlayApi {
   pointer(point: { x: number; y: number }): void
@@ -90,7 +90,7 @@ export interface AuditEntry {
   id: string
   timestamp: number
   client: string
-  action: 'look' | 'wait_for_change' | 'resource' | 'enumerate' | 'read' | 'click' | 'type'
+  action: "look" | "wait_for_change" | "resource" | "enumerate" | "read" | "click" | "type"
   source: string | null
   sourceKind: SourceKind | null
   changed: boolean | null
@@ -99,7 +99,7 @@ export interface AuditEntry {
   thumbnail: string | null
   error: string | null
   target?: string | null
-  method?: 'uia' | 'coord' | 'ocr' | null
+  method?: "uia" | "coord" | "ocr" | null
   outcome?: string | null
 }
 
@@ -108,10 +108,10 @@ export interface ControlState {
   sourceKey: string | null
 }
 
-export type AccessMode = 'off' | 'read-only' | 'interactive'
-export type StartupAccessMode = 'off' | 'read-only'
-export type InteractiveWriteAction = 'click' | 'type_text'
-export type InteractiveRequestDecision = 'keep-read-only' | 'enable-interactive'
+export type AccessMode = "off" | "read-only" | "interactive"
+export type StartupAccessMode = "off" | "read-only"
+export type InteractiveWriteAction = "click" | "type_text"
+export type InteractiveRequestDecision = "keep-read-only" | "enable-interactive"
 
 export interface InteractiveRequest {
   id: string
@@ -127,14 +127,14 @@ export interface EndpointInfo {
 }
 
 export interface AppSettings {
-  closeAction: 'tray' | 'quit'
+  closeAction: "tray" | "quit"
   accessModeDefault: StartupAccessMode
   followActiveDialogs: boolean
   trayNoticeShown: boolean
   hashThreshold: number
   jpegQuality: number
   maxLongSide: number | null
-  format: 'jpeg' | 'png'
+  format: "jpeg" | "png"
   auditThumbnailRetention: number
   sourcePolicies: Record<string, FramePolicy>
   masks: Record<string, MaskRect[]>
@@ -148,17 +148,17 @@ export interface UpdateSettings {
   checkIntervalMinutes: number
 }
 
-export type ShortcutAction = 'pickRegion' | 'pickWindow'
+export type ShortcutAction = "pickRegion" | "pickWindow"
 export type ShortcutSettings = Record<ShortcutAction, string | null>
-export type ShortcutStatus = Record<ShortcutAction, 'active' | 'unavailable' | 'off'>
+export type ShortcutStatus = Record<ShortcutAction, "active" | "unavailable" | "off">
 
 export interface FramePolicy {
-  format: 'jpeg' | 'png'
+  format: "jpeg" | "png"
   jpegQuality: number
   maxLongSide: number | null
 }
 
-export type MacScreenPermission = 'not-applicable' | 'granted' | 'request-required' | 'denied' | 'restart-required'
+export type MacScreenPermission = "not-applicable" | "granted" | "request-required" | "denied" | "restart-required"
 
 export interface BootstrapState {
   endpoint: EndpointInfo | null
@@ -176,7 +176,7 @@ export interface BootstrapState {
 export interface ScreenMcpApi {
   getBootstrapState(): Promise<BootstrapState>
   listSources(): Promise<CaptureSource[]>
-  selectSource(selection: Omit<SourceSelection, 'width' | 'height'>): Promise<SourceSelection>
+  selectSource(selection: Omit<SourceSelection, "width" | "height">): Promise<SourceSelection>
   selectPortalSource(): Promise<SourceSelection>
   pickSource(mode: PickerMode): Promise<SourceSelection | null>
   clearSource(): Promise<void>
@@ -207,14 +207,14 @@ export interface ScreenMcpApi {
 }
 
 export type CaptureWorkerRequest =
-  | { kind: 'start'; requestId: string }
-  | { kind: 'stop'; requestId: string }
-  | { kind: 'grab'; requestId: string }
+  | { kind: "start"; requestId: string }
+  | { kind: "stop"; requestId: string }
+  | { kind: "grab"; requestId: string }
 
 export type CaptureWorkerResult =
-  | { kind: 'started'; width: number; height: number }
-  | { kind: 'stopped' }
-  | { kind: 'frame'; rgba: Uint8Array; width: number; height: number; capturedAt: number; frameAgeMs: number }
+  | { kind: "started"; width: number; height: number }
+  | { kind: "stopped" }
+  | { kind: "frame"; rgba: Uint8Array; width: number; height: number; capturedAt: number; frameAgeMs: number }
 
 export interface CaptureWorkerResponse {
   requestId: string

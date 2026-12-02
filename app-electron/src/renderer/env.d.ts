@@ -1,7 +1,8 @@
 /// <reference types="vite/client" />
-import type { CaptureWorkerApi, PickerOverlayApi, ScreenMcpApi } from '../shared/contracts'
+import type { CaptureWorkerApi, PickerOverlayApi, ScreenMcpApi } from "../shared/contracts"
 
-declare global {
+declare global
+{
   interface Window {
     screenmcp: ScreenMcpApi
     captureWorker: CaptureWorkerApi

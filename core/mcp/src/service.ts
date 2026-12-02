@@ -1,4 +1,4 @@
-import type { LookOutcome, SourceDescription } from './contract'
+import type { LookOutcome, SourceDescription } from "./contract"
 
 export interface ScreenCaptureService {
   look(client: string, changedSince?: string): Promise<LookOutcome>

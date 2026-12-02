@@ -1,5 +1,5 @@
-import { useEffect, useRef, type RefObject } from 'react'
-import type { AuditEntry } from '../../shared/contracts'
+import { useEffect, useRef, type RefObject } from "react"
+import type { AuditEntry } from "../../shared/contracts"
 
 interface Props {
   entry: AuditEntry
@@ -9,16 +9,18 @@ interface Props {
   onClose: () => void
 }
 
-export function AuditViewer({ entry, dataUrl, outcome, trigger, onClose }: Props) {
+export function AuditViewer({ entry, dataUrl, outcome, trigger, onClose }: Props)
+{
   const closeButton = useRef<HTMLButtonElement>(null)
   const close = useRef(onClose)
   close.current = onClose
 
-  useEffect(() => {
+  useEffect(() =>
+  {
     closeButton.current?.focus()
-    const keyDown = (event: KeyboardEvent): void => { if (event.key === 'Escape') close.current() }
-    window.addEventListener('keydown', keyDown)
-    return () => { window.removeEventListener('keydown', keyDown); trigger.current?.focus() }
+    const keyDown = (event: KeyboardEvent): void => { if (event.key === "Escape") close.current() }
+    window.addEventListener("keydown", keyDown)
+    return () => { window.removeEventListener("keydown", keyDown); trigger.current?.focus() }
   }, [trigger])
 
   return (
@@ -31,8 +33,8 @@ export function AuditViewer({ entry, dataUrl, outcome, trigger, onClose }: Props
         <figure className="audit-viewer-frame"><img src={dataUrl} alt={`Redacted frame sent to ${entry.client} for ${entry.action}`} /></figure>
         <dl className="audit-viewer-meta">
           <div><dt>Time</dt><dd>{new Date(entry.timestamp).toLocaleString()}</dd></div>
-          <div><dt>Source</dt><dd title={entry.source ?? ''}>{entry.source ?? 'No source'}</dd></div>
-          <div><dt>Kind</dt><dd>{entry.sourceKind ?? '—'}</dd></div>
+          <div><dt>Source</dt><dd title={entry.source ?? ""}>{entry.source ?? "No source"}</dd></div>
+          <div><dt>Kind</dt><dd>{entry.sourceKind ?? "—"}</dd></div>
           <div><dt>Outcome</dt><dd title={outcome}>{outcome}</dd></div>
         </dl>
       </section>

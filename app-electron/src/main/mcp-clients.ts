@@ -1,4 +1,4 @@
-import type { AppState } from './app-state'
+import type { AppState } from "./app-state"
 
 interface ClientPresence {
   client: string
@@ -12,17 +12,19 @@ export interface McpClientsOptions {
   now?: () => number
 }
 
-export class McpClients {
+export class McpClients
+{
   private appState: AppState
   private sessions = new Map<string, ClientPresence>()
   private flashTimer: NodeJS.Timeout | null = null
   private sweepTimer: NodeJS.Timeout
   private capturing = false
-  private lastState = ''
+  private lastState = ""
   private leaseMs: number
   private now: () => number
 
-  constructor(appState: AppState, options: McpClientsOptions = {}) {
+  constructor(appState: AppState, options: McpClientsOptions = {})
+  {
     this.appState = appState
     this.leaseMs = options.leaseMs ?? 60_000
     this.now = options.now ?? Date.now
@@ -30,24 +32,28 @@ export class McpClients {
     this.sweepTimer.unref()
   }
 
-  connected(sessionId: string, client: string): void {
+  connected(sessionId: string, client: string): void
+  {
     this.sessions.set(sessionId, { client, lastSeen: this.now(), streams: 0 })
     this.refresh()
   }
 
-  activity(sessionId: string, client: string): void {
+  activity(sessionId: string, client: string): void
+  {
     const current = this.sessions.get(sessionId)
     this.sessions.set(sessionId, { client, lastSeen: this.now(), streams: current?.streams ?? 0 })
     this.refresh()
   }
 
-  streamOpened(sessionId: string, client: string): void {
+  streamOpened(sessionId: string, client: string): void
+  {
     const current = this.sessions.get(sessionId)
     this.sessions.set(sessionId, { client, lastSeen: this.now(), streams: (current?.streams ?? 0) + 1 })
     this.refresh()
   }
 
-  streamClosed(sessionId: string): void {
+  streamClosed(sessionId: string): void
+  {
     const current = this.sessions.get(sessionId)
     if (!current) return
     const streams = Math.max(0, current.streams - 1)
@@ -55,28 +61,33 @@ export class McpClients {
     this.refresh()
   }
 
-  disconnected(sessionId: string): void {
+  disconnected(sessionId: string): void
+  {
     this.sessions.delete(sessionId)
     this.refresh()
   }
 
-  names(): string[] {
+  names(): string[]
+  {
     const now = this.now()
     return [...new Set([...this.sessions.values()].filter(session => session.streams > 0 || now - session.lastSeen <= this.leaseMs).map(session => session.client))].sort()
   }
 
-  noteLook(): void {
+  noteLook(): void
+  {
     this.capturing = true
     this.refresh()
     if (this.flashTimer) clearTimeout(this.flashTimer)
-    this.flashTimer = setTimeout(() => {
+    this.flashTimer = setTimeout(() =>
+    {
       this.flashTimer = null
       this.capturing = false
       this.refresh()
     }, 1_500)
   }
 
-  dispose(): void {
+  dispose(): void
+  {
     if (this.flashTimer) clearTimeout(this.flashTimer)
     clearInterval(this.sweepTimer)
     this.flashTimer = null
@@ -85,14 +96,15 @@ export class McpClients {
     this.refresh()
   }
 
-  private refresh(): void {
+  private refresh(): void
+  {
     const clients = this.names()
     const state = this.capturing
-      ? { kind: 'capturing' as const, clients }
+      ? { kind: "capturing" as const, clients }
       : clients.length > 0
-        ? { kind: 'connected' as const, clients }
+        ? { kind: "connected" as const, clients }
         : clients.length === 0
-          ? { kind: 'disconnected' as const }
+          ? { kind: "disconnected" as const }
           : null
     if (!state) throw new Error(`Invalid client count: ${clients.length}`)
     const serialized = JSON.stringify(state)

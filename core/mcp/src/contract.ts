@@ -1,7 +1,7 @@
-import * as z from 'zod/v4'
+import * as z from "zod/v4"
 
 export const lookInput = {
-  changed_since: z.string().regex(/^[a-f\d]{16}$/i).optional().describe('dHash returned by a previous look'),
+  changed_since: z.string().regex(/^[a-f\d]{16}$/i).optional().describe("dHash returned by a previous look"),
 }
 
 export const waitForChangeInput = {
@@ -27,7 +27,7 @@ export const clickInput = {
   element_ref: z.string().trim().min(1).max(100).optional(),
   x: z.number().int().optional(),
   y: z.number().int().optional(),
-  button: z.enum(['left', 'right']).default('left'),
+  button: z.enum(["left", "right"]).default("left"),
   double: z.boolean().default(false),
 }
 
@@ -39,24 +39,24 @@ export const typeTextInput = {
 }
 
 export type ToolErrorCode =
-  | 'capture_stopped'
-  | 'no_source'
-  | 'capture_failed'
-  | 'control_not_armed'
-  | 'control_unavailable'
-  | 'element_actions_unavailable'
-  | 'element_not_found'
-  | 'element_stale'
-  | 'out_of_bounds'
-  | 'not_invokable'
-  | 'not_editable'
-  | 'injection_failed'
-  | 'ocr_failed'
-  | 'text_rejected'
+  | "capture_stopped"
+  | "no_source"
+  | "capture_failed"
+  | "control_not_armed"
+  | "control_unavailable"
+  | "element_actions_unavailable"
+  | "element_not_found"
+  | "element_stale"
+  | "out_of_bounds"
+  | "not_invokable"
+  | "not_editable"
+  | "injection_failed"
+  | "ocr_failed"
+  | "text_rejected"
 
 export interface HighlightInfo {
   n: number
-  shape: 'rect'
+  shape: "rect"
   label?: string
   x: number
   y: number
@@ -65,14 +65,14 @@ export interface HighlightInfo {
 }
 
 export interface SourceDescription {
-  kind: 'monitor' | 'window' | 'region'
+  kind: "monitor" | "window" | "region"
   label: string
   width: number
   height: number
   masks: number
   highlights: HighlightInfo[]
   policy: {
-    format: 'jpeg' | 'png'
+    format: "jpeg" | "png"
     jpegQuality: number
     maxLongSide: number | null
   }
@@ -88,13 +88,13 @@ export interface ChangedLook {
   changed: true
   hash: string
   data: Buffer
-  format: 'jpeg' | 'png'
+  format: "jpeg" | "png"
   width: number
   height: number
   capturedAt: number
   frameAgeMs: number
   nearlyBlack: boolean
-  source: Pick<SourceDescription, 'kind' | 'label'>
+  source: Pick<SourceDescription, "kind" | "label">
   highlights?: HighlightInfo[]
 }
 

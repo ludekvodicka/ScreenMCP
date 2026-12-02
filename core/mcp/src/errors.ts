@@ -1,17 +1,20 @@
-import type { ToolErrorCode } from './contract'
+import type { ToolErrorCode } from "./contract"
 
-export class ScreenMcpError extends Error {
+export class ScreenMcpError extends Error
+{
   code: ToolErrorCode
 
-  constructor(code: ToolErrorCode, message: string) {
+  constructor(code: ToolErrorCode, message: string)
+  {
     super(message)
     this.code = code
-    this.name = 'ScreenMcpError'
+    this.name = "ScreenMcpError"
   }
 }
 
-export function asScreenMcpError(error: unknown): ScreenMcpError {
+export function asScreenMcpError(error: unknown): ScreenMcpError
+{
   if (error instanceof ScreenMcpError) return error
-  return new ScreenMcpError('capture_failed', error instanceof Error ? error.message : String(error))
+  return new ScreenMcpError("capture_failed", error instanceof Error ? error.message : String(error))
 }
 

@@ -1,4 +1,4 @@
-import type { HighlightRect } from './types'
+import type { HighlightRect } from "./types"
 
 interface Size {
   width: number
@@ -25,17 +25,21 @@ const DIGIT_GLYPHS: readonly (readonly number[])[] = [
   [0b01110, 0b10001, 0b10001, 0b01111, 0b00001, 0b00001, 0b01110],
 ]
 
-function clamp(value: number, minimum: number, maximum: number): number {
+function clamp(value: number, minimum: number, maximum: number): number
+{
   return Math.min(maximum, Math.max(minimum, value))
 }
 
-function fillRect(rgba: Uint8Array, frameWidth: number, frameHeight: number, x: number, y: number, width: number, height: number, color: Color): void {
+function fillRect(rgba: Uint8Array, frameWidth: number, frameHeight: number, x: number, y: number, width: number, height: number, color: Color): void
+{
   const left = clamp(Math.floor(x), 0, frameWidth)
   const top = clamp(Math.floor(y), 0, frameHeight)
   const right = clamp(Math.ceil(x + width), 0, frameWidth)
   const bottom = clamp(Math.ceil(y + height), 0, frameHeight)
-  for (let row = top; row < bottom; row++) {
-    for (let column = left; column < right; column++) {
+  for (let row = top; row < bottom; row++)
+  {
+    for (let column = left; column < right; column++)
+    {
       const index = (row * frameWidth + column) * 4
       rgba[index] = color[0]
       rgba[index + 1] = color[1]
@@ -45,7 +49,8 @@ function fillRect(rgba: Uint8Array, frameWidth: number, frameHeight: number, x: 
   }
 }
 
-function drawOutsideOutline(rgba: Uint8Array, frameWidth: number, frameHeight: number, left: number, top: number, right: number, bottom: number, thickness: number, color: Color): void {
+function drawOutsideOutline(rgba: Uint8Array, frameWidth: number, frameHeight: number, left: number, top: number, right: number, bottom: number, thickness: number, color: Color): void
+{
   if (right <= left || bottom <= top) return
   fillRect(rgba, frameWidth, frameHeight, left - thickness, top - thickness, right - left + thickness * 2, thickness, color)
   fillRect(rgba, frameWidth, frameHeight, left - thickness, bottom, right - left + thickness * 2, thickness, color)
@@ -53,7 +58,8 @@ function drawOutsideOutline(rgba: Uint8Array, frameWidth: number, frameHeight: n
   fillRect(rgba, frameWidth, frameHeight, right, top, thickness, bottom - top, color)
 }
 
-function drawBadge(rgba: Uint8Array, frameWidth: number, frameHeight: number, highlight: HighlightRect, number: number, strokeWidth: number): void {
+function drawBadge(rgba: Uint8Array, frameWidth: number, frameHeight: number, highlight: HighlightRect, number: number, strokeWidth: number): void
+{
   const digits = `${number}`
   const cell = Math.max(1, Math.round(strokeWidth / 3) * 2)
   const padding = cell
@@ -74,14 +80,17 @@ function drawBadge(rgba: Uint8Array, frameWidth: number, frameHeight: number, hi
   const left = outside?.left ?? clamp(rectLeft, 0, Math.max(0, frameWidth - plateWidth))
   const top = outside?.top ?? clamp(rectBottom + strokeWidth, 0, Math.max(0, frameHeight - plateHeight))
   fillRect(rgba, frameWidth, frameHeight, left, top, plateWidth, plateHeight, YELLOW)
-  for (let digitIndex = 0; digitIndex < digits.length; digitIndex++) {
+  for (let digitIndex = 0; digitIndex < digits.length; digitIndex++)
+  {
     const glyph = DIGIT_GLYPHS[Number(digits[digitIndex])]
     if (!glyph) throw new Error(`Unknown badge digit: ${JSON.stringify(digits[digitIndex])}`)
     const glyphLeft = left + padding + digitIndex * (5 * cell + gap)
-    for (let row = 0; row < glyph.length; row++) {
+    for (let row = 0; row < glyph.length; row++)
+    {
       const bits = glyph[row]
       if (bits === undefined) throw new Error(`Missing badge glyph row: ${row}`)
-      for (let column = 0; column < 5; column++) {
+      for (let column = 0; column < 5; column++)
+      {
         if ((bits & (1 << (4 - column))) !== 0)
           fillRect(rgba, frameWidth, frameHeight, glyphLeft + column * cell, top + padding + row * cell, cell, cell, DARK)
       }
@@ -89,24 +98,29 @@ function drawBadge(rgba: Uint8Array, frameWidth: number, frameHeight: number, hi
   }
 }
 
-export function scaleHighlights(highlights: readonly HighlightRect[], source: Size, target: Size): HighlightRect[] {
-  if (source.width < 1 || source.height < 1 || target.width < 1 || target.height < 1) throw new RangeError('Highlight coordinate spaces must be positive')
+export function scaleHighlights(highlights: readonly HighlightRect[], source: Size, target: Size): HighlightRect[]
+{
+  if (source.width < 1 || source.height < 1 || target.width < 1 || target.height < 1) throw new RangeError("Highlight coordinate spaces must be positive")
   const scaleX = target.width / source.width
   const scaleY = target.height / source.height
-  return highlights.map(highlight => {
-    if (highlight.shape === 'rect')
-      return { id: highlight.id, shape: 'rect', ...(highlight.label === undefined ? {} : { label: highlight.label }), x: highlight.x * scaleX, y: highlight.y * scaleY, width: highlight.width * scaleX, height: highlight.height * scaleY }
+  return highlights.map(highlight =>
+  {
+    if (highlight.shape === "rect")
+      return { id: highlight.id, shape: "rect", ...(highlight.label === undefined ? {} : { label: highlight.label }), x: highlight.x * scaleX, y: highlight.y * scaleY, width: highlight.width * scaleX, height: highlight.height * scaleY }
     else throw new Error(`Unknown highlight shape: ${JSON.stringify(highlight.shape)}`)
   })
 }
 
-export function drawHighlights(rgba: Uint8Array, width: number, height: number, highlights: readonly HighlightRect[], strokeWidth: number): void {
-  if (rgba.length !== width * height * 4) throw new RangeError('RGBA length does not match frame dimensions')
-  if (!Number.isFinite(strokeWidth) || strokeWidth <= 0) throw new RangeError('Highlight stroke width must be positive')
+export function drawHighlights(rgba: Uint8Array, width: number, height: number, highlights: readonly HighlightRect[], strokeWidth: number): void
+{
+  if (rgba.length !== width * height * 4) throw new RangeError("RGBA length does not match frame dimensions")
+  if (!Number.isFinite(strokeWidth) || strokeWidth <= 0) throw new RangeError("Highlight stroke width must be positive")
   const stroke = Math.max(1, Math.round(strokeWidth))
   const halo = Math.max(1, Math.round(stroke / 3))
-  highlights.forEach((highlight, index) => {
-    if (highlight.shape === 'rect') {
+  highlights.forEach((highlight, index) =>
+  {
+    if (highlight.shape === "rect")
+    {
       const left = Math.floor(highlight.x)
       const top = Math.floor(highlight.y)
       const right = Math.ceil(highlight.x + highlight.width)
@@ -119,6 +133,7 @@ export function drawHighlights(rgba: Uint8Array, width: number, height: number, 
       drawOutsideOutline(rgba, width, height, ringLeft - stroke, ringTop - stroke, ringRight + stroke, ringBottom + stroke, halo, DARK)
       drawOutsideOutline(rgba, width, height, ringLeft, ringTop, ringRight, ringBottom, stroke, YELLOW)
       drawBadge(rgba, width, height, highlight, index + 1, stroke)
-    } else throw new Error(`Unknown highlight shape: ${JSON.stringify(highlight.shape)}`)
+    }
+    else throw new Error(`Unknown highlight shape: ${JSON.stringify(highlight.shape)}`)
   })
 }

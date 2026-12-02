@@ -35,17 +35,17 @@ export interface OcrWord extends Rect {
 export interface ReadTextResult {
   text: string
   words?: OcrWord[]
-  method: 'uia' | 'ocr'
+  method: "uia" | "ocr"
 }
 
 export interface ActionResult {
   ok: true
-  method: 'uia' | 'coord'
+  method: "uia" | "coord"
 }
 
 export interface ScreenControlService {
   listElements(client: string, filter?: ElementFilter): Promise<ListElementsResult>
   readText(client: string, target: ReadTarget): Promise<ReadTextResult>
-  click(client: string, target: ClickTarget, options?: { button?: 'left' | 'right'; double?: boolean }, signal?: AbortSignal): Promise<ActionResult>
+  click(client: string, target: ClickTarget, options?: { button?: "left" | "right"; double?: boolean }, signal?: AbortSignal): Promise<ActionResult>
   typeText(client: string, text: string, options?: { element_ref?: string; append?: boolean; submit?: boolean }, signal?: AbortSignal): Promise<ActionResult>
 }

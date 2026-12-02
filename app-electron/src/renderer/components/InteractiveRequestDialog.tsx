@@ -1,35 +1,42 @@
-import { useEffect, useState } from 'react'
-import type { InteractiveRequest, InteractiveRequestDecision } from '../../shared/contracts'
+import { useEffect, useState } from "react"
+import type { InteractiveRequest, InteractiveRequestDecision } from "../../shared/contracts"
 
 interface Props {
   request: InteractiveRequest
   onDecision: (decision: InteractiveRequestDecision) => Promise<void>
 }
 
-export function InteractiveRequestDialog({ request, onDecision }: Props) {
+export function InteractiveRequestDialog({ request, onDecision }: Props)
+{
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function decide(decision: InteractiveRequestDecision): Promise<void> {
+  async function decide(decision: InteractiveRequestDecision): Promise<void>
+  {
     if (busy) return
     setBusy(true)
-    try {
+    try
+    {
       await onDecision(decision)
       setError(null)
-    } catch (reason) {
+    }
+    catch (reason)
+    {
       setError(reason instanceof Error ? reason.message : String(reason))
       setBusy(false)
     }
   }
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape' || busy) return
+  useEffect(() =>
+  {
+    const onKeyDown = (event: KeyboardEvent): void =>
+    {
+      if (event.key !== "Escape" || busy) return
       event.preventDefault()
-      void decide('keep-read-only')
+      void decide("keep-read-only")
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
   })
 
   return (
@@ -42,17 +49,18 @@ export function InteractiveRequestDialog({ request, onDecision }: Props) {
         <p className="interactive-request-warning">Interactive applies to all connected MCP clients until you choose Read-only or Off, change the source, or quit ScreenMCP.</p>
         {error && <p className="inline-error">{error}</p>}
         <div className="interactive-request-actions">
-          <button type="button" disabled={busy} onClick={() => void decide('keep-read-only')}>Keep Read-only</button>
-          <button type="button" className="primary-button" disabled={busy} onClick={() => void decide('enable-interactive')}>Switch to Interactive &amp; continue</button>
+          <button type="button" disabled={busy} onClick={() => void decide("keep-read-only")}>Keep Read-only</button>
+          <button type="button" className="primary-button" disabled={busy} onClick={() => void decide("enable-interactive")}>Switch to Interactive &amp; continue</button>
         </div>
       </section>
     </div>
   )
 }
 
-function actionLabel(action: InteractiveRequest['action']): string {
-  if (action === 'click') return 'click'
-  else if (action === 'type_text') return 'type text'
+function actionLabel(action: InteractiveRequest["action"]): string
+{
+  if (action === "click") return "click"
+  else if (action === "type_text") return "type text"
   else
     throw new Error(`Unknown interactive write action: ${JSON.stringify(action)}`)
 }

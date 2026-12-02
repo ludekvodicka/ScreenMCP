@@ -11,14 +11,14 @@ in force for their respective components.
 - `@modelcontextprotocol/sdk@1.29.0`
 - `@resvg/resvg-js@2.6.2`
 - `@tesseract.js-data/eng@1.0.0`
-- `electron-updater@6.8.9`
+- `electron-updater@6.8.12`
 - `get-windows@9.3.0`
 - `koffi@3.1.1`
-- `react@19.2.7`
-- `react-dom@19.2.7`
+- `react@19.3.1`
+- `react-dom@19.3.1`
 - `sharp@0.35.4`
 - `tesseract.js@7.0.0`
-- `zod@4.4.3`
+- `zod@4.6.7`
 
 ## Native and WASM payloads
 
@@ -123,7 +123,7 @@ in force for their respective components.
 - `bmp-js@0.1.0`
 - `body-parser@2.3.0`
 - `brace-expansion@2.1.7`
-- `builder-util-runtime@9.7.0`
+- `builder-util-runtime@9.7.1`
 - `bytes@3.1.2`
 - `call-bind-apply-helpers@1.0.2`
 - `call-bound@1.0.4`
@@ -142,7 +142,7 @@ in force for their respective components.
 - `dunder-proto@1.0.1`
 - `eastasianwidth@0.2.0`
 - `ee-first@1.1.1`
-- `electron-updater@6.8.9`
+- `electron-updater@6.8.12`
 - `emoji-regex@8.0.0`
 - `emoji-regex@9.2.2`
 - `encodeurl@2.0.0`
@@ -218,14 +218,14 @@ in force for their respective components.
 - `proxy-addr@2.0.7`
 - `range-parser@1.3.0`
 - `raw-body@3.0.2`
-- `react-dom@19.2.7`
-- `react@19.2.7`
+- `react-dom@19.3.1`
+- `react@19.3.1`
 - `regenerator-runtime@0.13.11`
 - `require-from-string@2.0.2`
 - `retry@0.12.0`
 - `router@2.2.0`
 - `safer-buffer@2.1.2`
-- `scheduler@0.27.0`
+- `scheduler@0.28.0`
 - `send@1.2.1`
 - `serve-static@2.2.1`
 - `shebang-command@2.0.0`
@@ -255,7 +255,7 @@ in force for their respective components.
 - `wrap-ansi@7.0.0`
 - `wrap-ansi@8.1.0`
 - `zlibjs@0.3.1`
-- `zod@4.4.3`
+- `zod@4.6.7`
 
 ### MPL-2.0
 

@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import type { CaptureSource } from '../../shared/contracts'
+import { useEffect } from "react"
+import type { CaptureSource } from "../../shared/contracts"
 
 interface Props {
   screens: CaptureSource[]
@@ -10,11 +10,13 @@ interface Props {
   onCancel: () => void
 }
 
-export function ScreenPickerDialog({ screens, loading, busy, error, onSelect, onCancel }: Props) {
-  useEffect(() => {
-    const cancel = (event: KeyboardEvent): void => { if (event.key === 'Escape') onCancel() }
-    window.addEventListener('keydown', cancel)
-    return () => window.removeEventListener('keydown', cancel)
+export function ScreenPickerDialog({ screens, loading, busy, error, onSelect, onCancel }: Props)
+{
+  useEffect(() =>
+  {
+    const cancel = (event: KeyboardEvent): void => { if (event.key === "Escape") onCancel() }
+    window.addEventListener("keydown", cancel)
+    return () => window.removeEventListener("keydown", cancel)
   }, [onCancel])
 
   return (
@@ -30,7 +32,7 @@ export function ScreenPickerDialog({ screens, loading, busy, error, onSelect, on
             {screens.map((screen, index) => (
               <button className="screen-card" key={screen.id} disabled={busy} onClick={() => onSelect(screen)}>
                 <span className="screen-thumbnail">{screen.thumbnailDataUrl ? <img src={screen.thumbnailDataUrl} alt={`Preview of ${screen.label}`} /> : <span>Preview unavailable</span>}<b>DISPLAY {index + 1}</b></span>
-                <span className="screen-name"><strong title={screen.label}>{screen.label}</strong><small>{screen.width && screen.height ? `${screen.width} × ${screen.height}` : 'Whole display'}</small></span>
+                <span className="screen-name"><strong title={screen.label}>{screen.label}</strong><small>{screen.width && screen.height ? `${screen.width} × ${screen.height}` : "Whole display"}</small></span>
               </button>
             ))}
           </div>
